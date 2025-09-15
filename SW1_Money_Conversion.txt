@@ -1,0 +1,39 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    // Method to convert dollar to peso and yen (returns a tuple)
+    //This was supposed to input the convertion of the said input money
+    static (double peso, double yen) ConvertCurrency(double dollar)
+    {
+        double peso = dollar * 57.17;    // 1 USD = 57.17 PHP
+        double yen = dollar * 146.67;    // 1 USD = 146.67 JPY
+        return (peso, yen);
+    }
+
+    static void Main()
+    {
+        Console.Write("Enter currency in ($): ");
+        Console.Write("Note! Enter Valid Input");
+        string input = Console.ReadLine(); 
+
+        // Split input by comma and trim spaces
+        string[] dollarValues = input.Split(',');
+
+        Console.WriteLine("\nDollar($)\tPhil Peso(P)\tJpn Yen(¥)");
+
+        foreach (string val in dollarValues)
+        {
+            if (double.TryParse(val.Trim(), out double dollar))
+            {
+                var (peso, yen) = ConvertCurrency(dollar);
+                Console.WriteLine($"{dollar}\t\t{peso:F2}\t\t{yen:F2}");
+            }
+            else
+            {
+                Console.WriteLine($"Invalid input: {val}");
+            }
+        }
+    }
+}

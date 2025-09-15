@@ -1,0 +1,55 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    // Function to check if a number is prime
+    static bool IsPrime(int num)
+    {
+        if (num < 2) return false; // 0 and 1 are not prime
+        for (int i = 2; i <= Math.Sqrt(num); i++)
+        {
+            if (num % i == 0)
+                return false;
+        }
+        return true;
+    }
+
+    // Function to get all factors of a number
+    static List<int> GetFactors(int num)
+    {
+        List<int> factors = new List<int>();
+        for (int i = 1; i <= num; i++)
+        {
+            if (num % i == 0)
+                factors.Add(i);
+        }
+        return factors;
+    }
+
+    static void Main()
+    {
+        Console.Write("Enter string: ");
+        string input = Console.ReadLine(); // e.g. "10 23 35 49 7"
+        string[] numbers = input.Split(' ');
+
+        int count = 1;
+        foreach (string n in numbers)
+        {
+            int value = int.Parse(n);
+
+            if (IsPrime(value))
+            {
+                Console.WriteLine($"{count}. {value,5}   Prime");
+            }
+            else
+            {
+                Console.WriteLine($"{count}. {value,5}   Composite");
+                List<int> factors = GetFactors(value);
+                Console.WriteLine($"    Factors: {string.Join(", ", factors)}");
+            }
+
+            count++;
+        }
+    }
+}
